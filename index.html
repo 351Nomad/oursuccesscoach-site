@@ -128,7 +128,16 @@ h1,h2,h3{text-wrap:balance}
     </div>
    </div>
    <figure class="who">
-    <img src="assets/tim-portrait.jpg" alt="Tim Purdie, Principal, Our Success Coach" width="864" height="1080">
+    <img id="portrait" alt="Tim Purdie, Principal, Our Success Coach" width="864" height="1080">
+    <script>
+    (function(){
+     var P=[["portrait-1-navy",648,810],["portrait-2-blocks-bw",648,810],["portrait-3-blue-mosaic",648,810],["portrait-4-amber",648,810]],i;
+     try{i=(parseInt(localStorage.getItem("osc-portrait"),10)+1)%P.length;if(isNaN(i))i=Math.floor(Math.random()*P.length);localStorage.setItem("osc-portrait",i)}catch(e){i=Math.floor(Math.random()*P.length)}
+     var im=document.getElementById("portrait"),p=P[i];
+     im.width=p[1];im.height=p[2];im.style.aspectRatio=p[1]+"/"+p[2];im.src="assets/portraits/"+p[0]+".jpg";
+    })();
+    </script>
+    <noscript><img src="assets/tim-portrait.jpg" alt="Tim Purdie, Principal, Our Success Coach" width="864" height="1080"></noscript>
     <p><b>Tim Purdie</b>Principal. Enterprise transformation executive across ERP, Salesforce CPQ, quote-to-cash, cloud migration and cybersecurity transformation.</p>
    </figure>
   </section>
