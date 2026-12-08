@@ -21,6 +21,14 @@
       panel.style.height = collapsed ? '0px' : `${body.clientHeight}px`;
     });
   });
+  const openFromHash = () => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  const resizeOpenAnswers = () => $$('.faq-item:not(.collapsed)').forEach((item) => { $('.faq-a', item).style.height = `${$('.faq-body', item).clientHeight}px`; });
+  $$('details.faq-section').forEach((d) => d.addEventListener('toggle', resizeOpenAnswers));
   window.addEventListener('resize', () => {
     $$('.faq-item:not(.collapsed)').forEach((item) => { $('.faq-a', item).style.height = `${$('.faq-body', item).clientHeight}px`; });
   });
