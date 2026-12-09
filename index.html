@@ -130,8 +130,8 @@ h1 span{color:var(--mint)}
 .st span{display:block;font-size:14.5px;line-height:1.4;color:var(--muted);margin-top:6px;max-width:15em}
 
 /* contact */
-.cta2{margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
-.dk{position:relative;border-radius:30px;background:var(--night) url(assets/book/book-ecosystem-mint-on-navy.webp) 75% 50%/cover;color:#fff;padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;gap:28px;align-items:flex-start;overflow:hidden;isolation:isolate;justify-content:space-between;min-height:380px}
+.cta2{margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:1.9fr 1fr;gap:16px}
+.dk{position:relative;border-radius:30px;background:var(--night) url(assets/book/book-ecosystem-mint-on-navy.webp) 75% 50%/cover;color:#fff;padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;gap:28px;align-items:flex-start;overflow:hidden;isolation:isolate;justify-content:center;min-height:380px}
 .dk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,22,40,.94) 28%,rgba(6,22,40,.3))}
 .dk h2{font-size:clamp(30px,3.6vw,54px);max-width:12em;text-wrap:balance}
 .dk h2 span{color:var(--mint)}
@@ -150,13 +150,12 @@ h1 span{color:var(--mint)}
 
 @media (max-width:1100px){
  .cards{grid-template-columns:1fr 1fr}
- .band{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:24px}.st:nth-child(3){border-left:0;padding-left:0}
+ .band,.cta2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:24px}.st:nth-child(3){border-left:0;padding-left:0}
  .shead{grid-template-columns:1fr}
 }
 @media (max-width:900px){
  .hgrid{grid-template-columns:1fr}.nav nav{display:none}.nav{padding:20px 0}.nav .btn{margin-left:auto}
  .hero{border-radius:0 0 38px 38px}
- .cta2{grid-template-columns:1fr}
  .ban .p{max-width:56%}
 }
 @media (max-width:640px){
