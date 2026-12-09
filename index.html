@@ -40,14 +40,15 @@ h1,h2,h3{font-weight:760;letter-spacing:-.028em;line-height:1.02}
 /* hero */
 .hero{position:relative;background:var(--night);color:#fff;border-radius:0 0 58px 58px;overflow:hidden;isolation:isolate;padding-bottom:clamp(30px,4vw,60px)}
 .hero-bg{position:absolute;left:-4%;right:-4%;top:-15%;bottom:0;z-index:-2;background:url(assets/img/hero-arcade.webp) 50% 40%/cover no-repeat;will-change:transform}
+.glow{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,#fff 0,rgba(255,244,214,.95) 7%,rgba(255,226,170,.6) 17%,rgba(255,206,140,.28) 38%,rgba(255,206,140,0) 70%);animation:glowp 5s ease-in-out infinite}@keyframes glowp{0%,100%{opacity:.8}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.glow{animation:none}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,22,40,.92) 0%,rgba(6,22,40,.6) 34%,rgba(6,22,40,0) 62%),linear-gradient(180deg,rgba(6,22,40,.5),transparent 30%,transparent 55%,rgba(6,22,40,.82))}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0}
 .nav img{height:30px;width:auto}
 .nav nav{display:flex;gap:6px;margin-left:auto;margin-right:20px}
 .nav nav a{font:500 15px/1 var(--f);text-decoration:none;padding:12px 16px;border-radius:999px;color:#D8E8F2}
 .nav nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
-.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(20px,4vw,56px)}
-.hcopy{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);align-items:flex-start}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:start;padding-top:clamp(20px,4vw,56px)}
+.hcopy{padding-top:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);align-items:flex-start}
 h1{text-wrap:balance;font-size:clamp(42px,5.6vw,88px);letter-spacing:-.04em;line-height:.98;font-weight:780}
 h1 span{color:var(--mint)}
 .hcopy p{font-size:clamp(17px,1.5vw,21px);color:#D4E4EE;max-width:30em;line-height:1.55}
@@ -56,8 +57,26 @@ h1 span{color:var(--mint)}
 .panel{padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:20px}
 .panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .panel small{font:500 14px/1.3 var(--f);color:#C6DBE8}
-.panel h2{font-size:clamp(24px,2.4vw,34px);margin-top:6px}
-.flow{width:100%;height:auto}
+.panel.glass{background:linear-gradient(160deg,rgba(8,25,44,.56),rgba(8,25,44,.38))}
+.panel h2{font-size:clamp(28px,3vw,42px);line-height:1.08;margin-top:8px}.panel h2 .hl{color:var(--mint)}
+.lanes{display:flex;flex-direction:column;gap:14px}
+.lane{padding:16px 18px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.lane .ln{display:block;font:600 11.5px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:#BBD3E2;margin-bottom:12px}
+.lane.old li{margin-right:0}.lane.old li::after{display:none}.lane.old ol{gap:8px}
+@media(max-width:1180px){.lane li{margin-right:0}.lane li::after{display:none}.lane ol{gap:8px}}
+.lane ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;padding:0;margin:0}
+.lane li{font:550 12px/1 var(--f);color:#DCEAF3;padding:8px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);position:relative;margin-right:12px;white-space:nowrap}
+.lane li:last-child{margin-right:0}
+.lane li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:12px;border-top:1.5px dashed rgba(255,255,255,.4)}
+.lane p{margin-top:12px;font:500 14px/1.4 var(--f);color:#C6DBE8}
+.lane.old li{color:#D2E2EC;border-style:dashed}
+.lane.new{background:rgba(166,235,220,.1);border-color:rgba(166,235,220,.4)}
+.lane.new .ln{color:var(--mint)}
+.lane.new li{border-color:rgba(166,235,220,.6);color:#fff}
+.lane.new li:not(:last-child)::after{border-top:2px solid var(--mint)}
+.lane.new li.own{background:var(--mint);border-color:var(--mint);color:var(--night);font-weight:700}
+.lane.new p{color:#fff}
+.panel .src{font:400 12.5px/1.45 var(--f);color:#BBD3E2;margin-top:-4px}.panel .src a{color:#DCEAF3;text-decoration:underline;text-underline-offset:2px}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mini div{padding:16px 16px 14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
 .mini svg{width:26px;height:26px;stroke:var(--mint);fill:none;stroke-width:1.7;margin-bottom:12px}
@@ -152,7 +171,7 @@ h1 span{color:var(--mint)}
 </head>
 <body>
 <header class="hero" id="top">
- <div class="hero-bg" aria-hidden="true"></div>
+ <div class="hero-bg" aria-hidden="true"><i class="glow" data-x="1245" data-y="442" data-d="380"></i><i class="glow" data-x="1073" data-y="718" data-d="260"></i><i class="glow" data-x="1025" data-y="780" data-d="170"></i></div>
  <div class="in">
   <div class="nav">
    <a href="#top" aria-label="Our Success Coach, home"><img src="assets/our-success-coach-wordmark-white.svg" alt="Our Success Coach" width="277" height="30"></a>
@@ -166,23 +185,22 @@ h1 span{color:var(--mint)}
     <p>Fractional and interim leadership for programs where platform decisions, revenue process and executive accountability have to move together. Not staff augmentation. Not another layer of project management.</p>
     <div class="cta"><a class="btn line" href="#services">See the services</a></div>
    </div>
-   <aside class="glass panel" aria-label="How the work runs">
-    <header><div><small>How the work runs</small><h2>One governance model</h2></div></header>
-    <svg class="flow" viewBox="0 0 520 190" role="img" aria-label="Several workstreams feed one governance line, then one measured outcome">
-     <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#A6EBDC" stop-opacity=".25"/><stop offset="1" stop-color="#A6EBDC"/></linearGradient></defs>
-     <g fill="none" stroke="url(#gl)" stroke-width="2.2" stroke-linecap="round">
-      <path d="M20 32 H150 Q190 32 190 72 V95"/><path d="M20 78 H150 Q180 78 190 95"/><path d="M20 124 H150 Q180 124 190 100"/><path d="M20 170 H150 Q190 170 190 128 V104"/>
-      <path d="M190 98 H470"/></g>
-     <g fill="#0C2640" stroke="#A6EBDC" stroke-width="2"><circle cx="20" cy="32" r="6"/><circle cx="20" cy="78" r="6"/><circle cx="20" cy="124" r="6"/><circle cx="20" cy="170" r="6"/></g>
-     <path d="M286 86 L306 98 L286 110 Z M326 86 L306 98 L326 110 Z" fill="#fff"/>
-     <circle cx="470" cy="98" r="11" fill="#A6EBDC"/><circle cx="470" cy="98" r="20" fill="none" stroke="#A6EBDC" stroke-opacity=".4" stroke-width="2"/>
-     <g font-family="Inter,sans-serif" font-size="12" fill="#C9DEEA"><text x="214" y="82">decisions move</text><text x="380" y="140" text-anchor="middle">benefits measured</text></g>
-    </svg>
-    <div class="mini">
-     <div><svg viewBox="0 0 24 24"><path d="M4 18V9l8-5 8 5v9M9 18v-5h6v5"/></svg><span>Decisions</span><b>Owned in one place</b></div>
-     <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><span>Governance</span><b>One model</b></div>
-     <div><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span>Benefits</span><b>Measured</b></div>
+   <aside class="glass panel" aria-label="Why programs stall when teams are disconnected by design, and how one governance model aligns them">
+    <header><div><small>Where programs stall</small><h2>Every team hits its target.<br><span class="hl">The program still misses.</span></h2></div></header>
+    <div class="lanes">
+     <div class="lane old"><span class="ln">Disconnected by design</span>
+      <ol><li>Revenue: bookings</li><li>Platform: releases</li><li>Finance: cost</li></ol>
+      <p>Separate targets, separate incentives. Each team is rewarded for its own piece, not the business goal.</p></div>
+     <div class="lane new"><span class="ln">Governed to one outcome</span>
+      <ol><li>Revenue</li><li>Platform</li><li>Finance</li><li class="own">One outcome</li></ol>
+      <p>One value case sets every target. Teams are measured on the business result, not their own activity.</p></div>
     </div>
+    <div class="mini">
+     <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.6-4 3.2-6 7-6s6.4 2 7 6"/></svg><span>Decision rights</span><b>Set from the outcome, then assigned</b></div>
+     <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Decision clock</span><b>A named decider and a deadline for every call</b></div>
+     <div><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span>AI-assisted calls</span><b>A named human stays accountable</b></div>
+    </div>
+    <p class="src">31% of complex projects fail to deliver their full intended benefits.<br><a href="https://www.pmi.org/about/press-media/2026/pulse-why-complex-projects-fail-best-practices-are-not-enough-system-thinking" rel="noopener">PMI Pulse of the Profession, 2026</a></p>
    </aside>
   </div>
   <div class="trust">
@@ -235,6 +253,6 @@ h1 span{color:var(--mint)}
  </section>
 </main>
 <footer class="osc-footer"><div class="wrap"><p>OUR SUCCESS COACH, UNIPESSOAL LDA. · Registered at the Conservatória do Registo Comercial de Lisboa · NIPC / Matrícula 519643143 · Share capital €1,000 · Registered office: Rua Principal do Casal Viegas, n.º 228, 3240-214 Ansião, Portugal</p><p><a href="/">Home</a> · <a href="/terms-of-use/">Terms of use</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="https://expression.oursuccesscoach.com/faq/">FAQ</a> · <a href="https://expression.oursuccesscoach.com/" aria-label="Expression" title="Expression"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false" style="vertical-align:-4px"><path fill="#fff" transform="translate(9.148 49.000) scale(0.05152 -0.05152)" d="M69 0V660H231V0ZM186 0V130H593V0ZM186 274V391H542V274ZM186 531V660H590V531Z"/><circle fill="#A6EBDC" cx="47.10" cy="44.80" r="4.2"/></svg></a></p></div></footer>
-<script>(function(){var h=document.querySelector(".hero"),b=h&&h.querySelector(".hero-bg"),c=h&&h.querySelector(".panel");if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var t=false,tx=0,sx=0,base=null;function ang(){var a=screen.orientation&&typeof screen.orientation.angle==="number"?screen.orientation.angle:(window.orientation||0);return(a+360)%360}function amp(){return Math.min(20,innerWidth*.04)}function draw(){t=false;var y=Math.min(window.scrollY,h.offsetHeight);sx+=(tx-sx)*.15;b.style.transform="translate3d("+sx.toFixed(1)+"px,"+(y*.15).toFixed(1)+"px,0)";if(c)c.style.transform="translate3d("+(-sx*.35).toFixed(1)+"px,0,0)";if(Math.abs(tx-sx)>.1)r()}function r(){if(!t){t=true;requestAnimationFrame(draw)}}function tilt(e){var a=ang(),v=a===90?e.beta:a===270?-e.beta:a===180?-e.gamma:e.gamma;if(v==null)return;if(base===null)base=v;tx=-Math.max(-25,Math.min(25,v-base))/25*amp();r()}function start(){addEventListener("deviceorientation",tilt,{passive:true});addEventListener("orientationchange",function(){base=null})}addEventListener("scroll",r,{passive:true});addEventListener("resize",r);if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function")start();draw()})();</script>
+<script>(function(){var h=document.querySelector(".hero"),b=h&&h.querySelector(".hero-bg"),c=h&&h.querySelector(".panel");if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var t=false,tx=0,sx=0,base=null;function ang(){var a=screen.orientation&&typeof screen.orientation.angle==="number"?screen.orientation.angle:(window.orientation||0);return(a+360)%360}function amp(){return Math.min(20,innerWidth*.04)}var gs=b.querySelectorAll(".glow");function place(){var W=b.clientWidth,H=b.clientHeight,k=Math.max(W/1932,H/1288),ox=(W-1932*k)*.5,oy=(H-1288*k)*.4;gs.forEach(function(g){g.style.left=(ox+g.dataset.x*k).toFixed(1)+"px";g.style.top=(oy+g.dataset.y*k).toFixed(1)+"px";g.style.width=g.style.height=(g.dataset.d*k).toFixed(1)+"px"})}function draw(){t=false;var y=Math.min(window.scrollY,h.offsetHeight);sx+=(tx-sx)*.15;b.style.transform="translate3d("+sx.toFixed(1)+"px,"+(y*.15).toFixed(1)+"px,0)";if(c)c.style.transform="translate3d("+(-sx*.35).toFixed(1)+"px,0,0)";if(Math.abs(tx-sx)>.1)r()}function r(){if(!t){t=true;requestAnimationFrame(draw)}}function tilt(e){var a=ang(),v=a===90?e.beta:a===270?-e.beta:a===180?-e.gamma:e.gamma;if(v==null)return;if(base===null)base=v;tx=-Math.max(-25,Math.min(25,v-base))/25*amp();r()}function start(){addEventListener("deviceorientation",tilt,{passive:true});addEventListener("orientationchange",function(){base=null})}addEventListener("scroll",r,{passive:true});addEventListener("resize",function(){place();r()});place();if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function")start();draw()})();</script>
 </body>
 </html>
