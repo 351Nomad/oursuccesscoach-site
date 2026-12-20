@@ -243,7 +243,7 @@ h1 span{color:var(--mint)}
 .fx-go{margin-top:12px}
 .fx button.btn{border:0;cursor:pointer}.fx button.btn:disabled{opacity:.4;cursor:not-allowed}
 .fx-link{background:none;border:0;color:var(--mint);font:500 14px/1.4 var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
-.fx-res .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.fx-res .k,.fx-why .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700}
 .fx-res h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 6px}
 .fx-res p{color:#D4E4EE;font-size:16px;line-height:1.5}
 .fx-res .pt{margin-top:14px}.fx-res .pt p{color:#fff}
@@ -256,6 +256,11 @@ h1 span{color:var(--mint)}
 .fx-inc input{accent-color:var(--mint);width:17px;height:17px;margin-top:3px}
 .fx-res .fine{font-size:13px;color:#9DB6C8;margin-top:12px}
 .fx-empty{color:#C6DBE8}
+.fx-why{margin-top:20px;padding-top:18px;border-top:1px solid rgba(166,235,220,.2)}
+.fx-why ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.fx-why b{display:block;font-weight:650;line-height:1.3}
+.fx-why span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:#C6DBE8}
+.fx-why p{margin:18px 0 0;font:600 17px/1.45 var(--f);color:#fff}
 .fx-ref{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .fx-ref li{display:grid;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(8,25,44,.55);border:1px solid rgba(166,235,220,.2);transition:.2s}
 .fx-ref li.on{border-color:var(--mint);background:rgba(166,235,220,.14)}
@@ -275,7 +280,7 @@ h1 span{color:var(--mint)}
 .fx-err{color:#FFB4A8;font-size:14px;margin-top:8px}
 .fx-ok{padding:14px 16px;border-radius:14px;background:rgba(166,235,220,.15);border:1px solid var(--mint);margin-top:12px}
 .fx .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media (max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}.fx-ref{display:none}}
+@media (max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}.fx-ref,.fx-why{display:none}}
 @media (prefers-reduced-motion:reduce){.fx *{transition:none!important}}
 .topbar{position:sticky;top:0;z-index:60;background:rgba(8,25,44,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top,0px)}
 .topbar .nav{padding:14px 0}
@@ -431,6 +436,12 @@ function best(s){var b=null;ORD.forEach(function(k){if(s[k]>0&&(b===null||s[k]>s
 function done(){return ans.every(function(a){return a.length})&&step>2}
 function nxt(){for(var i=0;i<3;i++)if(!ans[i].length)return i;return 3}
 function also(s,b){return ORD.filter(function(k){return k!==b&&s[k]>0&&s[k]>=.6*s[b]})}
+function why(){
+ var d=el("div","fx-why"),u=el("ul");d.appendChild(el("div","k","Why look outside"));
+ [["Distance","Someone outside the org chart can say what the room already knows and cannot say."],
+  ["Pattern recognition","Programs go wrong in familiar ways. The sooner the pattern has a name, the cheaper it is to change."],
+  ["Capability that stays","The work is done when your own team can run without it, and what was built stays behind."]].forEach(function(x){var li=el("li");li.appendChild(el("b",null,x[0]));li.appendChild(el("span",null,x[1]));u.appendChild(li)});
+ d.appendChild(u);d.appendChild(el("p",null,"Asking for a second pair of eyes is not a sign the program is failing. It is how strong programs stay on course."));return d}
 function wiz(){
  var w=$("fxq");w.textContent="";var hd=el("div","fx-hd"),sg=el("div","fx-segs");
  for(var i=0;i<3;i++){var b=el("b");if(ans[i].length)b.className="on";sg.appendChild(b)}
@@ -438,7 +449,7 @@ function wiz(){
  var tr=el("div","fx-trail");
  for(var j=0;j<3;j++){if(!ans[j].length||j===step)continue;(function(j){var c=el("button","fx-chip",txt(j));c.type="button";c.title="Change this answer";c.onclick=function(){step=j;wiz()};tr.appendChild(c)})(j)}
  if(tr.childNodes.length)w.appendChild(tr);
- if(step>2){w.appendChild(el("p","fx-h","Your match is on the right. Tap an answer above to change it."));var r=el("button","fx-link","Start over");r.type="button";r.onclick=function(){ans=[[],[],[]];step=0;shown=null;alsoOn=true;wiz();res()};w.appendChild(r);return}
+ if(step>2){w.appendChild(el("p","fx-h","Your match is on the right. Tap an answer above to change it."));var r=el("button","fx-link","Start over");r.type="button";r.onclick=function(){ans=[[],[],[]];step=0;shown=null;alsoOn=true;wiz();res()};w.appendChild(r);w.appendChild(why());return}
  var Qs=Q[step],fs=el("fieldset");fs.appendChild(el("legend",null,Qs.q));fs.appendChild(el("p","fx-h",Qs.h));
  var o=el("div","fx-opts"+(Qs.m>1?" fx-m":""));
  Qs.o.forEach(function(op,i){var l=el("label","fx-opt"),inp=el("input");inp.type=Qs.m>1?"checkbox":"radio";inp.name="fq"+step;
