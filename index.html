@@ -462,13 +462,18 @@ function res(){
  var p2=el("div","pt");p2.appendChild(el("div","k","What the first month looks like"));p2.appendChild(el("p",null,x.first));b.appendChild(p2);
  var kv=el("div","fx-kv"),a=el("div"),c=el("div");a.appendChild(el("div","k","How the work is shaped"));a.appendChild(el("strong",null,x.s));c.appendChild(el("div","k","Typical range (USD)"));c.appendChild(el("strong",null,x.p));kv.appendChild(a);kv.appendChild(c);b.appendChild(kv);
  var others=[top].concat(al).filter(function(o){return o!==k});
+ var lb=null;
  if(others.length){var row=el("div","fx-also");row.appendChild(el("span",null,"Your answers also point to:"));
   others.forEach(function(o){var bt=el("button",null,R[o].n);bt.type="button";bt.onclick=function(){shown=o;res()};row.appendChild(bt)});b.appendChild(row);
-  var lb=el("label","fx-inc"),cb=el("input");cb.type="checkbox";cb.checked=alsoOn;cb.onchange=function(){alsoOn=cb.checked};lb.appendChild(cb);lb.appendChild(el("span",null,"Mention "+(others.length>1?"them":"it")+" in my message."));b.appendChild(lb)}
- var g=el("div","fx-go"),bt=el("button","btn mint","Book a conversation");bt.type="button";bt.onclick=function(){sheet(k,others)};g.appendChild(bt);b.appendChild(g);
- b.appendChild(el("p","fine","Ranges are indicative. Every engagement is scoped in a first conversation."));
+  lb=el("label","fx-inc");var cb=el("input");cb.type="checkbox";cb.checked=alsoOn;cb.onchange=function(){alsoOn=cb.checked};lb.appendChild(cb);lb.appendChild(el("span",null,"Mention "+(others.length>1?"them":"it")+" in my message."));b.appendChild(lb)}
+ var g=el("div","fx-acts"),bt=el("button","btn mint","Send Tim a message");bt.type="button";bt.onclick=function(){sheet(k,others)};g.appendChild(bt);
+ var bk=el("a","btn line","Book a 30 minute call");bk.href=cal(k,others);bk.target="_blank";bk.rel="noopener";g.appendChild(bk);b.appendChild(g);
+ if(lb)lb.firstChild.addEventListener("change",function(){bk.href=cal(k,others)});
+ b.appendChild(el("p","fine","Booking opens Cal.com in a new tab, with times shown in your own time zone. Ranges are indicative. Every engagement is scoped in a first conversation."));
 }
 function msg(k,al){var L=["Hello Tim,","","I would like to talk about the "+R[k].n+" role.",""];for(var q=0;q<3;q++)L.push(LAB[q]+": "+txt(q));if(al.length)L.push("Also relevant: "+al.map(function(o){return R[o].n}).join(", "));L.push("","Anything else I should know:","","Thank you");return L.join("\n")}
+var CAL="https://cal.com/oursuccesscoach/first-conversation";
+function cal(k,others){var L=["Role: "+R[k].n];for(var q=0;q<3;q++)L.push(LAB[q]+": "+txt(q));var al=alsoOn?others:[];if(al.length)L.push("Also relevant: "+al.map(function(o){return R[o].n}).join(", "));return CAL+"?notes="+encodeURIComponent(L.join("\n"))}
 var cur=null;
 function sheet(k,others){
  var al=alsoOn?others:[];cur={k:k,al:al};var d=$("fxd");d.textContent="";
@@ -499,7 +504,7 @@ function send(){
   .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok,e:j.error}},function(){return {ok:false}})})
   .then(function(x){clearTimeout(tm);if(!x.ok){fail((x.e||"That did not send.")+" You can use Open in my email instead.");return}
    var d=$("fxd");d.textContent="";d.appendChild(el("h3",null,"Sent"));d.appendChild(el("div","fx-ok","Thank you. Tim will reply to "+em+" by email."));
-   var ac=el("div","fx-acts"),c=el("button","btn mint","Close");c.type="button";c.onclick=function(){d.close()};ac.appendChild(c);d.appendChild(ac)})
+   var ac=el("div","fx-acts"),c=el("button","btn mint","Close");c.type="button";c.onclick=function(){d.close()};ac.appendChild(c);var bk=el("a","btn line","Or book a 30 minute call");bk.href=cal(cur.k,cur.al);bk.target="_blank";bk.rel="noopener";ac.appendChild(bk);d.appendChild(ac)})
   .catch(function(){clearTimeout(tm);fail("That did not send. You can use Open in my email instead.")});
 }
 wiz();res();
