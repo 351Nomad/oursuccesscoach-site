@@ -454,7 +454,7 @@ function res(){
  var b=$("fxr");b.textContent="";
  if(!done()){b.appendChild(el("p","fx-empty","Your suggested role appears here when you have answered the three questions."));
   var sc=score(),tp=best(sc),ul=el("ul","fx-ref");
-  ORD.forEach(function(k){var li=el("li",tp&&sc[k]>0&&sc[k]>=.6*sc[tp]?"on":""),r=R[k];li.appendChild(el("b",null,r.n));li.appendChild(el("span",null,r.s));li.appendChild(el("em",null,r.p));ul.appendChild(li)});
+  ORD.forEach(function(k){var li=el("li",tp&&sc[k]>0&&sc[k]>=.6*sc[tp]?"on":""),r=R[k];li.appendChild(el("b",null,r.n));li.appendChild(el("span",null,r.s));if(li.className==="on")li.appendChild(el("em",null,r.p));ul.appendChild(li)});
   b.appendChild(ul);return}
  var s=score(),top=best(s),al=also(s,top),k=shown||top,x=R[k];
  b.appendChild(el("div","k",k===top?"Best fit":"Also relevant"));b.appendChild(el("h3",null,x.n));
