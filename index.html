@@ -210,6 +210,69 @@ h1 span{color:var(--mint)}
 @keyframes osc-fail{0%,48%,100%{opacity:.1;transform:scaleX(.25)}56%,66%{opacity:.9;transform:scaleX(1)}76%{opacity:.1;transform:scaleX(.25)}}
 @media (prefers-reduced-motion:reduce){.svc .dr{stroke-dasharray:none;stroke-dashoffset:0}.svc .dots,.lane.new .flow{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* role selector */
+.fit{margin-top:clamp(40px,5vw,72px);background:var(--night);color:#fff;border-radius:var(--r);padding:clamp(20px,3vw,44px);position:relative;overflow:hidden;isolation:isolate}
+.fit::before{content:"";position:absolute;inset:-30% -10% auto auto;width:60%;aspect-ratio:1;z-index:-1;background:radial-gradient(circle,rgba(43,127,143,.55),transparent 65%)}
+.fit .eyebrow{color:var(--mint)}
+.fit h2{font-size:clamp(28px,3.2vw,46px);margin:14px 0 8px}
+.fit>p.sub{color:#C6DBE8;max-width:36em}
+.fx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,2vw,28px);margin-top:clamp(20px,2.4vw,32px);align-items:start}
+.fx-card{border-radius:24px;border:1px solid rgba(166,235,220,.26);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));padding:clamp(16px,2vw,26px)}
+.fx-hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fx-segs{display:flex;gap:6px;flex:1}.fx-segs b{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.16)}.fx-segs b.on{background:linear-gradient(90deg,var(--teal),var(--mint))}
+.fx-hd span{font-size:13px;color:#C6DBE8;white-space:nowrap}
+.fx-trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.fx-chip{font:500 13px/1.3 var(--f);color:#fff;background:rgba(166,235,220,.12);border:1px solid rgba(166,235,220,.3);border-radius:999px;padding:5px 12px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-chip:hover{background:rgba(166,235,220,.22)}
+.fx fieldset{border:0;padding:0;min-width:0}
+.fx legend{font:700 19px/1.3 var(--f);padding:0;margin-bottom:2px}
+.fx-h{font-size:14px;color:#C6DBE8;margin-bottom:12px}
+.fx-opts{display:grid;gap:8px}
+.fx-opt{position:relative}
+.fx-opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.fx-opt input:disabled{cursor:not-allowed}
+.fx-opt .b{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:14px;background:rgba(8,25,44,.55);border:1px solid rgba(166,235,220,.26);transition:.2s}
+.fx-opt .b::before{content:"";flex:none;width:17px;height:17px;margin-top:3px;border-radius:50%;border:1.5px solid #9DB6C8}
+.fx-m .fx-opt .b::before{border-radius:5px}
+.fx-opt b{display:block;font-weight:600;line-height:1.3}.fx-opt small{display:block;color:#B5CCDB;font-size:13.5px;line-height:1.4;margin-top:2px}
+.fx-opt input:hover:not(:disabled)+.b{background:rgba(166,235,220,.12)}
+.fx-opt input:disabled+.b{opacity:.45}
+.fx-opt input:checked+.b{background:rgba(166,235,220,.18);border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset}
+.fx-opt input:checked+.b::before{border-color:var(--mint);background:var(--mint);box-shadow:inset 0 0 0 3px var(--night)}
+.fx-opt input:focus-visible+.b{outline:3px solid var(--mint);outline-offset:3px}
+.fx-go{margin-top:14px}
+.fx button.btn{border:0;cursor:pointer}.fx button.btn:disabled{opacity:.4;cursor:not-allowed}
+.fx-link{background:none;border:0;color:var(--mint);font:500 14px/1.4 var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+.fx-res .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.fx-res h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0 6px}
+.fx-res p{color:#D4E4EE;font-size:16px;line-height:1.5}
+.fx-res .pt{margin-top:14px}.fx-res .pt p{color:#fff}
+.fx-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0}
+.fx-kv>div{padding:12px 14px;border-radius:14px;background:rgba(8,25,44,.6);border:1px solid rgba(166,235,220,.26)}
+.fx-kv strong{font-size:16px;font-weight:650;line-height:1.35;display:block}
+.fx-also{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#C6DBE8}
+.fx-also button{font:600 13px/1 var(--f);color:var(--mint);background:transparent;border:1px dashed var(--mint);border-radius:999px;padding:7px 12px;cursor:pointer}
+.fx-inc{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14px;color:#C6DBE8}
+.fx-inc input{accent-color:var(--mint);width:17px;height:17px;margin-top:3px}
+.fx-res .fine{font-size:13px;color:#9DB6C8;margin-top:12px}
+.fx-empty{color:#C6DBE8}
+.fx dialog{width:min(560px,calc(100vw - 32px));border:1px solid rgba(166,235,220,.3);border-radius:24px;background:#10304D;color:#fff;padding:clamp(18px,3vw,28px);max-height:calc(100vh - 32px);overflow:auto}
+.fx dialog::backdrop{background:rgba(4,12,22,.72)}
+.fx dialog h3{font-size:24px;margin-bottom:6px}
+.fx dialog p{color:#C6DBE8;font-size:15px;margin-bottom:10px}
+.fx dialog label{display:block;font-size:13px;color:#C6DBE8;margin:12px 0 4px}
+.fx dialog input[type=text],.fx dialog input[type=email],.fx dialog textarea{width:100%;font:400 15px/1.45 var(--f);color:#fff;background:rgba(8,25,44,.7);border:1px solid rgba(166,235,220,.3);border-radius:12px;padding:10px 12px}
+.fx dialog textarea{min-height:210px;resize:vertical}
+.fx dialog input:focus-visible,.fx dialog textarea:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+.fx-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.fx-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.fx-acts .btn{padding:14px 22px;font-size:15px}
+.fx-acts a.btn.line{color:#fff}
+.fx-err{color:#FFB4A8;font-size:14px;margin-top:8px}
+.fx-ok{padding:14px 16px;border-radius:14px;background:rgba(166,235,220,.15);border:1px solid var(--mint);margin-top:12px}
+.fx .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.fx *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -272,6 +335,17 @@ h1 span{color:var(--mint)}
    <article class="svc"><div class="im"><img src="assets/img/seat-4.svg" alt="" loading="lazy"><em>04</em></div><div class="tx"><h3>Executive coaching and assessment</h3><p>A confidential read on where the program and the leadership team stand, with candid recommendations.</p></div></article>
   </div>
 
+  <div class="fit" id="fit">
+   <span class="eyebrow">Where to start</span>
+   <h2>Which role fits your situation?</h2>
+   <p class="sub">Three short questions. If more than one role fits, you will see that too, and you can send Tim a message already written from your answers.</p>
+   <div class="fx">
+    <div class="fx-card" id="fxq" aria-live="polite"></div>
+    <div class="fx-card fx-res" id="fxr"></div>
+    <dialog id="fxd" aria-labelledby="fxdt"></dialog>
+   </div>
+  </div>
+
   <div class="band">
    <div class="ban">
     <div class="t"><span class="eyebrow">Executive accountability</span><h2>Decisions owned in one place.</h2><p>From quote to cash to adoption, one executive is accountable for revenue, platform and operating model decisions, so the program never waits on a committee. Which scope to cut, which vendor to release, when to escalate: judgment built across 22 companies and 200+ programs.</p></div>
@@ -313,5 +387,110 @@ function run(){if(an)an.cancel();var pts=[].map.call(ol.querySelectorAll("li"),f
 an=dot.animate([{transform:pts[0],opacity:0,offset:0},{transform:pts[0],opacity:1,offset:.06},{transform:pts[1],opacity:1,offset:.24},{transform:pts[2],opacity:1,offset:.42},{transform:pts[3],opacity:1,offset:.6},{transform:pts[3],opacity:0,offset:.7},{transform:pts[3],opacity:0,offset:1}],{duration:6000,delay:1800,iterations:Infinity,easing:"ease-in-out"})}
 run();var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(run,150)});
 })();</script>
+<script>(function(){
+var Q=[
+ {q:"What is your situation?",h:"Choose up to three. More than one can be true.",m:3,o:[
+  ["A program is under way","Work is in flight and results are not matching the plan.",{t:2,g:2}],
+  ["A program is about to start","You want one accountable executive in place before it does.",{t:3,g:1}],
+  ["A program finished and the benefits are not landing","Delivered on paper, but the business result is missing.",{g:3,t:1}],
+  ["A platform change or new operating model is coming","A merger, a replatform or an AI shift that changes how work runs.",{t:3,c:1}],
+  ["Technology leadership is missing or stretched","The CIO seat is empty, new or overloaded.",{c:3}],
+  ["A leader or team wants an outside view","A candid, confidential read before changing course.",{k:3}]]},
+ {q:"What is going wrong?",h:"Choose up to two.",m:2,o:[
+  ["Delivery keeps slipping","Dates move and nobody can say why.",{t:3}],
+  ["Decisions stall and ownership is unclear","Work waits on a committee or on the next meeting.",{g:3}],
+  ["The business value is not showing up","Teams hit their targets and the result still misses.",{g:2,t:1}],
+  ["Technology decisions have no senior owner","Budget, vendors and the roadmap drift.",{c:3}],
+  ["I am not sure what is wrong","You want help naming the problem first.",{k:3}]]},
+ {q:"How involved should the work be?",h:"Pick the one that fits best.",m:1,o:[
+  ["About a day a week of senior judgment","An advisory retainer.",{c:2,g:1,k:1}],
+  ["Embedded for the length of the program","Two to three days a week, inside the work.",{t:3,g:1}],
+  ["A short, defined assessment","A fixed scope and a written read.",{k:3,c:1}]]}];
+var R={
+ t:{n:"Transformation executive",fit:"A program is large, crosses functions or is off track, and needs one executive accountable for the result.",first:"One baseline of scope, decisions and risks, then a single plan with one owner for every decision.",s:"Embedded two to three days a week for the length of the program",p:"$15,000 to $30,000 a month"},
+ g:{n:"Program governance lead",fit:"Several workstreams or vendors report their own status, and nobody owns the trade-offs between them.",first:"A decision-rights map and one value case that sets every target.",s:"One to two days a week across the program",p:"$8,000 to $16,000 a month"},
+ c:{n:"Fractional CIO",fit:"There is no senior technology owner, or the seat is vacant, new or stretched.",first:"A review of the technology budget, vendors and roadmap, with a short list of decisions to make.",s:"About a day a week, on a monthly retainer",p:"$8,000 to $15,000 a month"},
+ k:{n:"Executive coaching and assessment",fit:"A leader or team wants a candid outside view before changing course.",first:"Confidential interviews and a written read with recommendations.",s:"A defined assessment, then coaching sessions if they help",p:"Assessment from $6,000; coaching from $3,000 a month"}};
+var KEY={t:"trans",g:"gov",c:"cio",k:"coach"},ORD=["t","g","c","k"],LAB=["Situation","What is going wrong","Involvement"];
+var ans=[[],[],[]],step=0,shown=null,alsoOn=true,$=function(i){return document.getElementById(i)};
+if(!$("fxq"))return;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function txt(q){return ans[q].map(function(i){return Q[q].o[i][0]}).join("; ")}
+function score(){var s={t:0,g:0,c:0,k:0};ans.forEach(function(a,q){a.forEach(function(i){var w=Q[q].o[i][2];for(var k in w)s[k]+=w[k]})});return s}
+function best(s){var b=null;ORD.forEach(function(k){if(s[k]>0&&(b===null||s[k]>s[b]))b=k});return b}
+function done(){return ans.every(function(a){return a.length})&&step>2}
+function nxt(){for(var i=0;i<3;i++)if(!ans[i].length)return i;return 3}
+function also(s,b){return ORD.filter(function(k){return k!==b&&s[k]>0&&s[k]>=.6*s[b]})}
+function wiz(){
+ var w=$("fxq");w.textContent="";var hd=el("div","fx-hd"),sg=el("div","fx-segs");
+ for(var i=0;i<3;i++){var b=el("b");if(ans[i].length)b.className="on";sg.appendChild(b)}
+ hd.appendChild(sg);hd.appendChild(el("span",null,step>2?"Done":"Question "+(step+1)+" of 3"));w.appendChild(hd);
+ var tr=el("div","fx-trail");
+ for(var j=0;j<3;j++){if(!ans[j].length||j===step)continue;(function(j){var c=el("button","fx-chip",txt(j));c.type="button";c.title="Change this answer";c.onclick=function(){step=j;wiz()};tr.appendChild(c)})(j)}
+ if(tr.childNodes.length)w.appendChild(tr);
+ if(step>2){w.appendChild(el("p","fx-h","Your match is on the right. Tap an answer above to change it."));var r=el("button","fx-link","Start over");r.type="button";r.onclick=function(){ans=[[],[],[]];step=0;shown=null;alsoOn=true;wiz();res()};w.appendChild(r);return}
+ var Qs=Q[step],fs=el("fieldset");fs.appendChild(el("legend",null,Qs.q));fs.appendChild(el("p","fx-h",Qs.h));
+ var o=el("div","fx-opts"+(Qs.m>1?" fx-m":""));
+ Qs.o.forEach(function(op,i){var l=el("label","fx-opt"),inp=el("input");inp.type=Qs.m>1?"checkbox":"radio";inp.name="fq"+step;
+  var on=ans[step].indexOf(i)>-1;inp.checked=on;if(Qs.m>1&&!on&&ans[step].length>=Qs.m)inp.disabled=true;
+  inp.addEventListener("change",function(){var s=step;shown=null;
+   if(Qs.m>1){var k=ans[s].indexOf(i);if(inp.checked&&k<0)ans[s].push(i);if(!inp.checked&&k>-1)ans[s].splice(k,1);wiz();res();return}
+   ans[s]=[i];res();setTimeout(function(){step=nxt();wiz();res()},240)});
+  l.appendChild(inp);var b=el("span","b"),d=el("span");d.appendChild(el("b",null,op[0]));d.appendChild(el("small",null,op[1]));b.appendChild(d);l.appendChild(b);o.appendChild(l)});
+ fs.appendChild(o);w.appendChild(fs);
+ if(Qs.m>1){var g=el("div","fx-go"),c=el("button","btn mint sm","Continue");c.type="button";c.disabled=!ans[step].length;c.onclick=function(){step=nxt();wiz();res()};g.appendChild(c);w.appendChild(g)}
+}
+function res(){
+ var b=$("fxr");b.textContent="";
+ if(!done()){b.appendChild(el("p","fx-empty","Your suggested role appears here when you have answered the three questions."));return}
+ var s=score(),top=best(s),al=also(s,top),k=shown||top,x=R[k];
+ b.appendChild(el("div","k",k===top?"Best fit":"Also relevant"));b.appendChild(el("h3",null,x.n));
+ var p1=el("div","pt");p1.appendChild(el("div","k","A good fit when"));p1.appendChild(el("p",null,x.fit));b.appendChild(p1);
+ var p2=el("div","pt");p2.appendChild(el("div","k","What the first month looks like"));p2.appendChild(el("p",null,x.first));b.appendChild(p2);
+ var kv=el("div","fx-kv"),a=el("div"),c=el("div");a.appendChild(el("div","k","How the work is shaped"));a.appendChild(el("strong",null,x.s));c.appendChild(el("div","k","Typical range (USD)"));c.appendChild(el("strong",null,x.p));kv.appendChild(a);kv.appendChild(c);b.appendChild(kv);
+ var others=[top].concat(al).filter(function(o){return o!==k});
+ if(others.length){var row=el("div","fx-also");row.appendChild(el("span",null,"Your answers also point to:"));
+  others.forEach(function(o){var bt=el("button",null,R[o].n);bt.type="button";bt.onclick=function(){shown=o;res()};row.appendChild(bt)});b.appendChild(row);
+  var lb=el("label","fx-inc"),cb=el("input");cb.type="checkbox";cb.checked=alsoOn;cb.onchange=function(){alsoOn=cb.checked};lb.appendChild(cb);lb.appendChild(el("span",null,"Mention "+(others.length>1?"them":"it")+" in my message."));b.appendChild(lb)}
+ var g=el("div","fx-go"),bt=el("button","btn mint","Book a conversation");bt.type="button";bt.onclick=function(){sheet(k,others)};g.appendChild(bt);b.appendChild(g);
+ b.appendChild(el("p","fine","Ranges are indicative. Every engagement is scoped in a first conversation."));
+}
+function msg(k,al){var L=["Hello Tim,","","I would like to talk about the "+R[k].n+" role.",""];for(var q=0;q<3;q++)L.push(LAB[q]+": "+txt(q));if(al.length)L.push("Also relevant: "+al.map(function(o){return R[o].n}).join(", "));L.push("","Anything else I should know:","","Thank you");return L.join("\n")}
+var cur=null;
+function sheet(k,others){
+ var al=alsoOn?others:[];cur={k:k,al:al};var d=$("fxd");d.textContent="";
+ var h=el("h3",null,"Your message to Tim");h.id="fxdt";d.appendChild(h);d.appendChild(el("p",null,"Written from your answers. Edit anything, then send. It goes to Tim only."));
+ var ta=el("textarea");ta.id="fxm";ta.value=msg(k,al);ta.setAttribute("aria-label","Message");d.appendChild(ta);
+ var row=el("div","fx-row"),A=el("div"),B=el("div");
+ var l1=el("label",null,"Your name");l1.htmlFor="fxn";var i1=el("input");i1.type="text";i1.id="fxn";i1.autocomplete="name";A.appendChild(l1);A.appendChild(i1);
+ var l2=el("label",null,"Work email");l2.htmlFor="fxe";var i2=el("input");i2.type="email";i2.id="fxe";i2.autocomplete="email";B.appendChild(l2);B.appendChild(i2);row.appendChild(A);row.appendChild(B);d.appendChild(row);
+ var l3=el("label",null,"Company (optional)");l3.htmlFor="fxc";var i3=el("input");i3.type="text";i3.id="fxc";i3.autocomplete="organization";d.appendChild(l3);d.appendChild(i3);
+ var hp=el("div","hp");hp.setAttribute("aria-hidden","true");var hl=el("label",null,"Website");hl.htmlFor="fxw";var hi=el("input");hi.type="text";hi.id="fxw";hi.tabIndex=-1;hi.autocomplete="off";hp.appendChild(hl);hp.appendChild(hi);d.appendChild(hp);
+ var er=el("div","fx-err");er.id="fxer";er.setAttribute("role","alert");d.appendChild(er);
+ var ac=el("div","fx-acts"),s=el("button","btn mint","Send");s.type="button";s.id="fxs";s.onclick=send;
+ var m=el("a","btn line","Open in my email");m.id="fxmt";m.href="#";m.onclick=function(){m.href=mailto()};
+ var c=el("button","fx-link","Close");c.type="button";c.onclick=function(){d.close()};
+ ac.appendChild(s);ac.appendChild(m);ac.appendChild(c);d.appendChild(ac);
+ var fp=el("p",null,"No account and no mailing list. Your details are used only to reply. See the ");var pa=el("a",null,"privacy policy");pa.href="/privacy-policy/";pa.style.color="var(--mint)";fp.appendChild(pa);fp.appendChild(document.createTextNode("."));d.appendChild(fp);
+ if(d.showModal)d.showModal();else d.setAttribute("open","")
+}
+function mailto(){return "mailto:tim@oursuccesscoach.com?subject="+encodeURIComponent("Conversation about: "+R[cur.k].n)+"&body="+encodeURIComponent($("fxm").value+"\n\nName: "+$("fxn").value+"\nCompany: "+$("fxc").value)}
+function fail(t){var e=$("fxer");e.textContent=t;$("fxs").disabled=false;$("fxs").textContent="Send"}
+function send(){
+ var n=$("fxn").value.trim(),em=$("fxe").value.trim();
+ if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("fxer").textContent="Please add your name and a valid email so Tim can reply.";return}
+ $("fxer").textContent="";var b=$("fxs");b.disabled=true;b.textContent="Sending...";
+ var body=new URLSearchParams({name:n,email:em,company:$("fxc").value,role:KEY[cur.k],also:cur.al.map(function(o){return KEY[o]}).join(","),a0:txt(0),a1:txt(1),a2:txt(2),message:$("fxm").value,website:$("fxw").value});
+ var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},25000);
+ fetch("https://agree.oursuccesscoach.com/enquiry",{method:"POST",body:body,signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok,e:j.error}},function(){return {ok:false}})})
+  .then(function(x){clearTimeout(tm);if(!x.ok){fail((x.e||"That did not send.")+" You can use Open in my email instead.");return}
+   var d=$("fxd");d.textContent="";d.appendChild(el("h3",null,"Sent"));d.appendChild(el("div","fx-ok","Thank you. Tim will reply to "+em+" by email."));
+   var ac=el("div","fx-acts"),c=el("button","btn mint","Close");c.type="button";c.onclick=function(){d.close()};ac.appendChild(c);d.appendChild(ac)})
+  .catch(function(){clearTimeout(tm);fail("That did not send. You can use Open in my email instead.")});
+}
+wiz();res();
+})();</script>
+
 </body>
 </html>
