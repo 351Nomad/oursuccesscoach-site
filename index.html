@@ -256,6 +256,10 @@ h1 span{color:var(--mint)}
 .fx-inc input{accent-color:var(--mint);width:17px;height:17px;margin-top:3px}
 .fx-res .fine{font-size:13px;color:#9DB6C8;margin-top:12px}
 .fx-empty{color:#C6DBE8}
+.fx-ref{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.fx-ref li{display:grid;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(8,25,44,.55);border:1px solid rgba(166,235,220,.2);transition:.2s}
+.fx-ref li.on{border-color:var(--mint);background:rgba(166,235,220,.14)}
+.fx-ref b{font-weight:650;line-height:1.3}.fx-ref span{font-size:13px;line-height:1.35;color:#B5CCDB}.fx-ref em{font-style:normal;font-size:13px;color:var(--mint)}
 .fx dialog{width:min(560px,calc(100vw - 32px));border:1px solid rgba(166,235,220,.3);border-radius:24px;background:#10304D;color:#fff;padding:clamp(18px,3vw,28px);max-height:calc(100vh - 32px);overflow:auto}
 .fx dialog::backdrop{background:rgba(4,12,22,.72)}
 .fx dialog h3{font-size:24px;margin-bottom:6px}
@@ -271,19 +275,25 @@ h1 span{color:var(--mint)}
 .fx-err{color:#FFB4A8;font-size:14px;margin-top:8px}
 .fx-ok{padding:14px 16px;border-radius:14px;background:rgba(166,235,220,.15);border:1px solid var(--mint);margin-top:12px}
 .fx .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media (max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}.fx-ref{display:none}}
 @media (prefers-reduced-motion:reduce){.fx *{transition:none!important}}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(8,25,44,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top,0px)}
+.topbar .nav{padding:14px 0}
+.hero{padding-top:clamp(12px,2vw,24px)}
+html{scroll-padding-top:84px}
 </style>
 </head>
 <body>
-<header class="hero" id="top">
- <div class="hero-bg" aria-hidden="true"><i class="glow" data-x="1245" data-y="442" data-d="380"></i><i class="glow" data-x="1073" data-y="718" data-d="260"></i><i class="glow" data-x="1025" data-y="780" data-d="170"></i></div>
- <div class="in">
+<div class="topbar"><div class="in">
   <div class="nav">
    <a href="#top" aria-label="Our Success Coach, home"><img src="assets/our-success-coach-wordmark-white.svg" alt="Our Success Coach" width="277" height="30"></a>
    <nav aria-label="Primary"><a href="#services">Services</a><a href="#results">Results</a><a href="#contact">Contact</a></nav>
    <a class="btn mint sm" href="mailto:tim@oursuccesscoach.com?subject=Conversation%20about%20fractional%20leadership">Start a conversation</a>
   </div>
+ </div></div>
+<header class="hero" id="top">
+ <div class="hero-bg" aria-hidden="true"><i class="glow" data-x="1245" data-y="442" data-d="380"></i><i class="glow" data-x="1073" data-y="718" data-d="260"></i><i class="glow" data-x="1025" data-y="780" data-d="170"></i></div>
+ <div class="in">
   <div class="hgrid">
    <div class="hcopy">
     <span class="eyebrow">Fractional executive leadership</span>
@@ -442,7 +452,10 @@ function wiz(){
 }
 function res(){
  var b=$("fxr");b.textContent="";
- if(!done()){b.appendChild(el("p","fx-empty","Your suggested role appears here when you have answered the three questions."));return}
+ if(!done()){b.appendChild(el("p","fx-empty","Your suggested role appears here when you have answered the three questions."));
+  var sc=score(),tp=best(sc),ul=el("ul","fx-ref");
+  ORD.forEach(function(k){var li=el("li",tp&&sc[k]>0&&sc[k]>=.6*sc[tp]?"on":""),r=R[k];li.appendChild(el("b",null,r.n));li.appendChild(el("span",null,r.s));li.appendChild(el("em",null,r.p));ul.appendChild(li)});
+  b.appendChild(ul);return}
  var s=score(),top=best(s),al=also(s,top),k=shown||top,x=R[k];
  b.appendChild(el("div","k",k===top?"Best fit":"Also relevant"));b.appendChild(el("h3",null,x.n));
  var p1=el("div","pt");p1.appendChild(el("div","k","A good fit when"));p1.appendChild(el("p",null,x.fit));b.appendChild(p1);
