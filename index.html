@@ -63,26 +63,11 @@ h1 span{color:var(--mint)}
 .lanes{display:flex;flex-direction:column;gap:14px}
 .lane{padding:16px 18px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .lane .ln{display:block;font:600 11.5px/1 var(--f);letter-spacing:.16em;text-transform:uppercase;color:#BBD3E2;margin-bottom:12px}
-.lane.old li{margin-right:0}.lane.old li::after{display:none}.lane.old ol{gap:8px}
-@media(max-width:1180px){.lane li{margin-right:0}.lane li::after{display:none}.lane ol{gap:8px}}
-.lane ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;padding:0;margin:0}
-.lane li{font:550 12px/1 var(--f);color:#DCEAF3;padding:8px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);position:relative;margin-right:12px;white-space:nowrap}
-.lane li:last-child{margin-right:0}
-.lane li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:12px;border-top:1.5px dashed rgba(255,255,255,.4)}
 .lane p{margin-top:12px;font:500 14px/1.4 var(--f);color:#C6DBE8}
-.lane.old li{color:#D2E2EC;border-style:dashed}
 .lane.new{background:rgba(166,235,220,.1);border-color:rgba(166,235,220,.4)}
 .lane.new .ln{color:var(--mint)}
-.lane.new li{border-color:rgba(166,235,220,.6);color:#fff}
-.lane.new li:not(:last-child)::after{border-top:2px solid var(--mint)}
-.lane.new li.own{background:var(--mint);border-color:var(--mint);color:var(--night);font-weight:700}
 .lane.new p{color:#fff}
 .panel .src{font:400 12.5px/1.45 var(--f);color:#BBD3E2;margin-top:-4px}.panel .src a{color:#DCEAF3;text-decoration:underline;text-underline-offset:2px}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.mini div{padding:16px 16px 14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
-.mini svg{width:26px;height:26px;stroke:var(--mint);fill:none;stroke-width:1.7;margin-bottom:12px}
-.mini span{display:block;font:500 12.5px/1.2 var(--f);color:#BBD3E2}
-.mini b{display:block;font:650 16px/1.25 var(--f);color:#fff;margin-top:3px}
 .trust{display:flex;flex-wrap:wrap;gap:18px 34px;margin-top:clamp(30px,4vw,56px);padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
 .trust div{display:flex;align-items:center;gap:14px;font:500 15px/1.3 var(--f);color:#E3EFF6}
 .trust svg{width:34px;height:34px;stroke:var(--mint);fill:none;stroke-width:1.6;flex:none}
@@ -186,30 +171,19 @@ h1 span{color:var(--mint)}
 }
 @media (max-width:640px){
  body{font-size:16px}.hero{border-radius:0 0 30px 30px}
- .cards{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.mini div{display:flex;gap:14px;align-items:center}.mini svg{margin:0}
+ .cards{grid-template-columns:1fr}
  .stats{grid-template-columns:1fr}.st{border-left:0;padding-left:0}
  .ban{min-height:720px;align-items:flex-start}.ban .p{max-width:78%;height:50%}.ban .cap{left:16px;right:16px;max-width:none}
  .btn{padding:16px 22px}.cta .btn{flex:1;justify-content:center}.nav .btn.sm{padding:12px 16px}
  }
 
-/* line motion: hero lanes and service cards */
+/* line motion: service cards */
 .svc .im svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .svc .dr{stroke-dasharray:1;stroke-dashoffset:1}
 .svc.in .dr{animation:osc-dr 1.1s cubic-bezier(.3,.7,.2,1) var(--d,0s) forwards}
 .svc:not(.in) .dots{opacity:0}
 @keyframes osc-dr{to{stroke-dashoffset:0}}
-.lane.new ol{position:relative}
-.lane.new li:not(:last-child)::after{transform-origin:left center;animation:osc-draw .45s ease-out both}
-.lane.new li:nth-child(1)::after{animation-delay:.35s}.lane.new li:nth-child(2)::after{animation-delay:.7s}.lane.new li:nth-child(3)::after{animation-delay:1.05s}
-@keyframes osc-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.lane.new .flow{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px 3px rgba(166,235,220,.7);opacity:0;pointer-events:none}
-.lane.new li.own{animation:osc-own 6s ease-in-out 1.8s infinite}
-@keyframes osc-own{0%,48%,100%{box-shadow:0 0 0 0 rgba(166,235,220,0)}60%{box-shadow:0 0 0 7px rgba(166,235,220,.32),0 0 22px rgba(166,235,220,.55)}78%{box-shadow:0 0 0 14px rgba(166,235,220,0)}}
-.lane.old li:not(:last-child)::after{display:none}
-.lane.old ol{gap:10px 16px;align-items:flex-start}
-.lane.old li{border-radius:9px;border:1.5px dashed rgba(255,255,255,.3);background:rgba(8,25,44,.38)}
-.lane.old li:nth-child(2){transform:translateY(6px)}.lane.old li:nth-child(3){transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.svc .dr{stroke-dasharray:none;stroke-dashoffset:0}.svc .dots,.lane.new .flow{display:none}}
+@media (prefers-reduced-motion:reduce){.svc .dr{stroke-dasharray:none;stroke-dashoffset:0}.svc .dots{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* role selector */
 .fit{margin-top:clamp(32px,4vw,56px);background:var(--night);color:#fff;border-radius:var(--r);padding:clamp(18px,2.4vw,32px);position:relative;overflow:hidden;isolation:isolate}
@@ -309,20 +283,13 @@ html{scroll-padding-top:84px}
     <p>Fractional and interim leadership for programs where platform decisions, revenue process and executive accountability have to move together, from an executive who has led programs like yours before.</p>
     <div class="cta"><a class="btn line" href="#services">See the services</a></div>
    </div>
-   <aside class="glass panel" aria-label="Why programs stall when teams are disconnected by design, and how one governance model aligns them">
-    <header><div><small>Where programs stall</small><h2>Every team hits its target.<br><span class="hl">The program still misses.</span></h2></div></header>
+   <aside class="glass panel" aria-label="Why programs miss when each team hits only its own target, and what changes with one accountable executive">
+    <header><div><small>Why programs still miss</small><h2>Every team hits its target.<br><span class="hl">The program still misses.</span></h2></div></header>
     <div class="lanes">
-     <div class="lane old"><span class="ln">Disconnected by design</span>
-      <ol><li>Revenue: bookings</li><li>Platform: releases</li><li>Finance: cost</li></ol>
-      <p>Separate targets, separate incentives. Each team is rewarded for its own piece, not the business goal.</p></div>
-     <div class="lane new"><span class="ln">Governed to one outcome</span>
-      <ol><li>Revenue</li><li>Platform</li><li>Finance</li><li class="own">One outcome</li></ol>
-      <p>One value case sets every target. Teams are measured on the business result, not their own activity.</p></div>
-    </div>
-    <div class="mini">
-     <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.6-4 3.2-6 7-6s6.4 2 7 6"/></svg><span>Decision rights</span><b>Assigned by outcome, not org chart</b></div>
-     <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Decision clock</span><b>A named accountable decider with a deadline</b></div>
-     <div><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span>Human judgment</span><b>AI informs; experience decides</b></div>
+     <div class="lane old"><span class="ln">What happens</span>
+      <p>Sales is paid on bookings. The platform team is measured on releases. Finance is judged on cost. Nobody is accountable for the business result.</p></div>
+     <div class="lane new"><span class="ln">What changes</span>
+      <p>One executive owns the outcome across revenue, platform and finance, and decides when the teams disagree.</p></div>
     </div>
     <p class="src">31% of complex projects fail to deliver their full intended benefits.<br><a href="https://www.pmi.org/about/press-media/2026/pulse-why-complex-projects-fail-best-practices-are-not-enough-system-thinking" rel="noopener">PMI Pulse of the Profession, 2026</a></p>
    </aside>
@@ -399,11 +366,6 @@ var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var svcs=document.querySelectorAll(".svc");
 if(!("IntersectionObserver" in window)||rm){svcs.forEach(function(e){e.classList.add("in")})}
 else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.35});svcs.forEach(function(e){io.observe(e)})}
-var ol=document.querySelector(".lane.new ol");if(!ol||rm||!ol.animate)return;
-var dot=document.createElement("i");dot.className="flow";dot.setAttribute("aria-hidden","true");ol.appendChild(dot);var an;
-function run(){if(an)an.cancel();var pts=[].map.call(ol.querySelectorAll("li"),function(li){return "translate("+(li.offsetLeft+li.offsetWidth/2)+"px,"+(li.offsetTop+li.offsetHeight/2)+"px)"});if(pts.length<4)return;
-an=dot.animate([{transform:pts[0],opacity:0,offset:0},{transform:pts[0],opacity:1,offset:.06},{transform:pts[1],opacity:1,offset:.24},{transform:pts[2],opacity:1,offset:.42},{transform:pts[3],opacity:1,offset:.6},{transform:pts[3],opacity:0,offset:.7},{transform:pts[3],opacity:0,offset:1}],{duration:6000,delay:1800,iterations:Infinity,easing:"ease-in-out"})}
-run();var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(run,150)});
 })();</script>
 <script>(function(){
 var Q=[
